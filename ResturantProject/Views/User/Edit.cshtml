@@ -1,0 +1,43 @@
+﻿@model User
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="UserName" class="form-label">Name</label>
+        <input asp-for="UserName" class="form-control">
+    </div>
+    <div>
+        <label asp-for="Email">User Email</label>
+        <input asp-for="Email" type="email" name="Email" required />
+    </div>
+    <div>
+        <label asp-for="Createdat"></label>
+        <input asp-for="Createdat" type="datetime-local" />
+        <span asp-validation-for="Createdat"></span>
+    </div>
+    <div>
+        <label asp-for="Password"> password</label>
+        <input asp-for="Password" type="password" asp-sor="password" />
+    </div>
+    <div>
+        <label asp-for="Reservation">Reservation</label>
+        <select asp-for="Reservation">
+            <option value="">select your Reservation</option>
+            @foreach (Reservation r in ViewBag.Reservations)
+            {
+                <option value="@r.ReservationId">name</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Cancel</a>
+
+</form>
+
